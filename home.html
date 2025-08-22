@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <!-- tailwind cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- custom css -->
+     <link rel="stylesheet" href="./style.css">
+
+     <!-- remix icon cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="font-outfit bg-[#f4f5f7]">
+    
+    <!-- header -->
+    <header class="flex items-center justify-between max-w-lg mx-auto h-[84px] border-b border-[#0808081A] px-6 bg-white">
+
+        <!-- logo and balance -->
+        <div class="flex items-center justify-center gap-2">
+            <img class="max-w-[50px]" src="./assets/Group.png" alt="">
+            <div>
+                <h5 class="text-lg text-black font-bold">$<span>4000</span></h5>
+                <p class="text-sm text-[#08080880]">available balance</p>
+            </div>
+        </div>
+
+        <!-- btn -->
+        <button class="py-2 px-3 border-[#0808081A] border-1 rounded-lg text-[#08080880]  cursor-pointer hover:bg-[#0808081A] transition-all"><i class="ri-logout-box-line text-[18px] text-[#080808E6] align-middle mr-2"></i>Logout</button>
+    </header>
+
+
+    <main class="max-w-lg px-[2%] mx-auto bg-white rounded-br-xl rounded-bl-xl">
+
+        <section class="pt-8 space-y-3 ">
+            <h1 class="text-2xl font-bold">🔥 Welcome to Payooo!</h1>
+            <p class="text-[1rem] text-[#08080880]">Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
+        </section>
+
+        <!-- card  -->
+        <section class="grid grid-cols-3 gap-4 py-6 place-items-center">
+            <!-- card 1 -->
+            <div class="py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all">
+                <img src="./assets/wallet1.png" alt="">
+                <p class="text-sm text-[rgba(8,8,8,0.7)]">Add Money</p>
+            </div>
+            
+            <!-- card 2 -->
+            <div class="py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all">
+                <img src="./assets/send1.png" alt="">
+                <p class="text-sm text-[rgba(8,8,8,0.7)]">Cashout</p>
+            </div>
+            <!-- card 3 -->
+            <div class="py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all">
+                <img src="./assets/money1.png" alt="">
+                <p class="text-sm text-[rgba(8,8,8,0.7)]">Transfer Money</p>
+            </div>
+            <!-- card 4 -->
+            <div class="py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all">
+                <img src="./assets/bonus1.png" alt="">
+                <p class="text-sm text-[rgba(8,8,8,0.7)]">Get Bonse</p>
+            </div>
+            <!-- card 5 -->
+            <div class="py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all">
+                <img src="./assets/purse1.png" alt="">
+                <p class="text-sm text-[rgba(8,8,8,0.7)]">Pay Bill</p>
+            </div>
+            <!-- card 6 -->
+            <div class="py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all">
+                <img src="./assets/transaction1.png" alt="">
+                <p class="text-sm text-[rgba(8,8,8,0.7)]">Transactions</p>
+            </div>
+
+        </section>
+    </main>
+
+
+    <div class="my-8">
+
+        <h1 class="mx-auto max-w-sm text-lg font-semibold mb-4">Add Money</h1>
+        <form action="" class="bg-white p-8 rounded-3xl space-y-4 max-w-[400px] mx-auto ">
+            <div>
+                <label class="text-[1rem] text-black font-semibold " for="number">Select A Bank</label>
+                <br>
+                <select class="mt-3  text-[1rem]  py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808] " name="" id="">
+                    <option value="dbb">DBB</option>
+                    <option value="dbb">ISLAMIC</option>
+                    <option value="dbb">JONOTA</option>
+                </select>
+                <!-- <input class="mt-3  text-[1rem]  py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808] " type="text" name="number" id="number" placeholder="Mobile Number" maxlength="11"> -->
+            </div>
+            <div class="">
+                <label class="text-[1rem] text-black font-semibold mb-3" for="pin">Bank Account Number</label>
+                <br>
+                <input class="mt-3  text-[1rem] py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808]" type="text" name="pin" id="pin" maxlength="11" placeholder="Enter 11 digit account number">
+            </div>
+            <div class="">
+                <label class="text-[1rem] text-black font-semibold mb-3" for="pin">Amount to Add</label>
+                <br>
+                <input class="mt-3  text-[1rem] py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808]" type="text" name="pin" id="pin" placeholder="Add Amount to withdraw">
+            </div>
+            <div class="">
+                <label class="text-[1rem] text-black font-semibold mb-3" for="pin">Pin Number</label>
+                <br>
+                <input class="mt-3  text-[1rem] py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808]" type="text" name="pin" id="pin" maxlength="4" placeholder="Enter 4 digit pin number">
+            </div>
+            <button id="login-btn" class="text-xl text-white bg-[#0874F2] py-4 px-5 w-full rounded-[32px] cursor-pointer">Login</button>
+        </form>
+
+    </div>
+    <script>
+        let user = sessionStorage.getItem('numberSession')
+        let pin = sessionStorage.getItem('pinSession')
+        if(!user && !pin){
+            window.location.href = './index.html'
+        }
+
+    </script>
+</body>
+</html>
