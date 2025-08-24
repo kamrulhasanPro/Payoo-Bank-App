@@ -7,68 +7,77 @@ let pinData = Number(sessionStorage.getItem('pinSession'))
         }
         
         // available balance 
-let balance = document.getElementById('balance');
-let mainBalance = Number(balance.innerText)
-
-
-// Add money btn click
-document.getElementById('add-money-btn').addEventListener('click', (event)=>{
-    
-
-    
-    event.preventDefault()
-    const number = document.getElementById('number')
-    const numberValue = Number(number.value)
-    // console.log(numberValue);
-    
-    const pin = document.getElementById('pin')
-    const pinValue = parseInt(pin.value)
-    // console.log(numberValue, pinValue);
-    // console.log(pinData, pinValue);
-    const amount = document.getElementById('amount')
-    const amountValue = parseInt(amount.value)
-    
-    if(number.value === '' && pin.value === '' && amount.value === ''){
-        alert('Please Form Fill Up')
-        return;
-    }
-
-    if(number.value.length < 11){
-        alert('Please Must Be 11 Digit Number');
-        return;
-    }
-    if(pin.value.length < 4){
-        alert('Please Must Be 4 Digit Pin');
-        return;
-    }
-    
-    if(pinValue === pinData && mobileData === numberValue){
-        // console.log('i am kamrul');
-        // console.log(amountValue);
         
-        let totalBalance = mainBalance + amountValue;
-        // console.log(totalBalance); 
-
-        balance.innerText = totalBalance;
         
-        document.getElementById('formSection').reset()
+        function inputValueNumber(id){
+            return Number(document.getElementById(id).value)
+        }
 
-    }else{
-        alert('Please Provide Valid Number and Pin')
+// input value machine
+function inputValue(id){
+    return document.getElementById(id).value
+}
+
+// input value number machine
+function textInnerNumber(id){
+    let balance = document.getElementById(id);
+    let mainBalance = Number(balance.innerText)
+    console.log(mainBalance);
+    return mainBalance;
+
+}
+
+// balance inner 
+function balanceInner(value){
+
+    let balance = document.getElementById('balance').innerText = value;
+    console.log(balance);
+    return balance
+    
+}
+
+// make id
+function makeID(id){
+    return document.getElementById(id);
+}
+
+// toggle control
+function toggleControl(id){
+
+        let toggle = document.getElementsByClassName('item')
+        for(let i of toggle){
+            // console.log(i);
+            i.classList.add('hidden')
+        }
+        // console.log(toggle[1]);
+        makeID(id).classList.remove('hidden')
+}
+
+// active control
+function activeColor(id){
+        const cardClass = document.getElementsByClassName('card')
+        // console.log(card);
+        for(let i of cardClass){
+            // console.log(i);
+            i.classList.remove('active')
+        }
+        
+        id.classList.add('active')
     }
-})
-
+    // console.log(inputValueNumber('number'));
 
 // logout btn click 
-document.getElementById('logout-btn').addEventListener('click', ()=>{
-    console.log('object');
-    sessionStorage.removeItem('numberSession')
-    sessionStorage.removeItem('pinSession')
+makeID('logout-btn').addEventListener('click', ()=>{
     
-    window.location.href = './index.html'
-    
-    
+        sessionStorage.removeItem('numberSession')
+        sessionStorage.removeItem('pinSession')
+        window.location.href = './index.html'
+        
 })
+
+
+
+
 
 
 // toggle 
@@ -78,93 +87,117 @@ document.getElementById('logout-btn').addEventListener('click', ()=>{
 
 
 // active color and toggle
-document.getElementById('card-section').addEventListener('click', (event)=> {
-    // if()
-    // console.log(event.target.className.includes('card'));
-    if(event.target.classList.contains('card') || event.target.tagName == 'P' || event.target.tagName == 'IMG'){
+// makeID('card-section').addEventListener('click', (event)=> {
+//     // if()
+//     // console.log(event.target.className.includes('card'));
+//     if(event.target.classList.contains('card') || event.target.tagName == 'P' || event.target.tagName == 'IMG'){
 
-        let card = document.querySelectorAll('#card-section .card')
-        for(let i of card){
-            // console.log(i.classList.remove'active'));
-            i.classList.remove('active')
-        }
-        // console.log(event.target.tagName);
-        if(event.target.tagName == 'P'){
-            event.target.parentNode.classList.add('active')
-        }else if(event.target.tagName == 'IMG'){
-            event.target.parentNode.classList.add('active')
-        }else{
-            // console.log(event.target);
-            event.target.classList.add('active')
-        }
-        // console.log(card);
+//         let card = document.querySelectorAll('#card-section .card')
+//         for(let i of card){
+//             // console.log(i.classList.remove'active'));
+//             i.classList.remove('active')
+//         }
+//         // console.log(event.target.tagName);
+//         if(event.target.tagName == 'P'){
+//             event.target.parentNode.classList.add('active')
+//         }else if(event.target.tagName == 'IMG'){
+//             event.target.parentNode.classList.add('active')
+//         }else{
+//             // console.log(event.target);
+//             event.target.classList.add('active')
+//         }
+//         // console.log(card);
+//     }
+    
+    
+//     // console.log(event.target.id);
+//     // console.log(event.target.id);
+    
+
+
+//     // reference below ->
+    
+//     // if(event.target.id == 'add-money' || event.target.tagName == 'P' || event.target.tagName == 'IMG'){
+        
+//     //     for(let i of toggle){
+//         //         // console.log(i);
+//         //         i.classList.add('hidden')
+//         //     }
+//         //     // console.log(toggle[1]);
+//         //     toggle[0].classList.remove('hidden')
+//         // }
+//         // if(event.target.id == 'cashout' || event.target.tagName == 'P' || event.target.tagName == 'IMG'){
+            
+//     //     for(let i of toggle){
+//     //         // console.log(i);
+//     //         i.classList.add('hidden')
+//     //     }
+//     //     // console.log(toggle[1]);
+//     //     toggle[1].classList.remove('hidden')
+//     // }
+    
+// })
+
+// Add money btn click
+makeID('add-money-btn').addEventListener('click', (event)=>{
+    
+
+    
+    event.preventDefault()
+    const number = inputValueNumber('number')
+    // console.log(numberValue);
+    
+    const pin = inputValueNumber('pin')
+    // console.log(numberValue, pinValue);
+    // console.log(pinData, pinValue);
+    const amount = inputValueNumber('amount')
+    // console.log(pin, number, amount);
+    if(!number && !pin && !amount){
+        alert('Please Form Fill Up')
+        return;
+    }
+
+    if(String(number).length < 10){
+        alert('Please Must Be 11 Digit Number');
+        return;
+    }
+
+    if(String(pin).length < 4){
+        alert('Please Must Be 4 Digit Pin');
+        return;
     }
     
-    
-    // console.log(event.target.id);
-    // console.log(event.target.id);
-    
-    let toggle = document.querySelectorAll('#toggle .item')
-    // console.log(event.target.tagName);
-
-    document.getElementById('add-money').addEventListener('click', ()=>{
-        console.log('add');
-        for(let i of toggle){
-            // console.log(i);
-            i.classList.add('hidden')
-        }
-        // console.log(toggle[1]);
-        toggle[0].classList.remove('hidden')
-    });
-
-    document.getElementById('cashout').addEventListener('click', ()=>{
-        console.log('add');
-        for(let i of toggle){
-            // console.log(i);
-            i.classList.add('hidden')
-        }
-        // console.log(toggle[1]);
-        toggle[1].classList.remove('hidden')
-    })
-
-    // reference below ->
-    
-    // if(event.target.id == 'add-money' || event.target.tagName == 'P' || event.target.tagName == 'IMG'){
+    if(pin === pinData && mobileData === number){
+        // console.log('i am kamrul');
+        // console.log(amountValue);
         
-    //     for(let i of toggle){
-        //         // console.log(i);
-        //         i.classList.add('hidden')
-        //     }
-        //     // console.log(toggle[1]);
-        //     toggle[0].classList.remove('hidden')
-        // }
-        // if(event.target.id == 'cashout' || event.target.tagName == 'P' || event.target.tagName == 'IMG'){
-            
-    //     for(let i of toggle){
-    //         // console.log(i);
-    //         i.classList.add('hidden')
-    //     }
-    //     // console.log(toggle[1]);
-    //     toggle[1].classList.remove('hidden')
-    // }
-    
+        let totalBalance = textInnerNumber('balance') + amount;
+        // console.log(totalBalance); 
+        // console.log(textInner('balance'));
+        balanceInner(totalBalance)
+        
+        document.getElementById('formSection').reset()
+
+    }else{
+        alert('Please Provide Valid Number and Pin')
+    }
 })
 
 
 let agentNumberData = ['01822349411']
 // cash out section 
-document.getElementById('cash-out-btn').addEventListener('click', (event)=>{
+makeID('cash-out-btn').addEventListener('click', (event)=>{
     // form reload off
     event.preventDefault()
 
     // agent number check 
-    const agentNumber = document.getElementById('agent-number').value
+    const agentNumber = inputValue('agent-number')
 
     // pin check
-    const cashOutPin = document.getElementById('cash-out-pin').value
+    const cashOutPin = inputValue('cash-out-pin')
 
     // amount check
-    const cashOutAmount = Number(document.getElementById('cash-out-amount').value)
+    const cashOutAmount = inputValueNumber('cash-out-amount')
     // console.log(cashOutAmount);
 
     if(cashOutPin === '' && agentNumber === '' && !cashOutAmount){
@@ -187,12 +220,12 @@ document.getElementById('cash-out-btn').addEventListener('click', (event)=>{
         if(agentNumber == agentNumberData[a] && cashOutPin == String(pinData)){
             // console.log('hi');
             if(Number(balance.innerText) >= cashOutAmount){
-                totalWithdraw = Number(balance.innerText) - cashOutAmount;
-                balance.innerText = totalWithdraw;
+                totalWithdraw = textInnerNumber('balance') - cashOutAmount;
+                balanceInner(totalWithdraw)
 
                 document.getElementById('formSection1').reset()
             }else{
-                alert('Problem')
+                alert('Balance Required')
                 return;
             }
             
@@ -200,3 +233,102 @@ document.getElementById('cash-out-btn').addEventListener('click', (event)=>{
     }
 
 })
+// transfer money section 
+makeID('transfer-money-btn').addEventListener('click', (event)=>{
+    // form reload off
+    event.preventDefault()
+
+    // agent number check 
+    const transferNumber = inputValue('transfer-number')
+
+    // pin check
+    const transferPin = inputValue('transfer-pin')
+
+    // amount check
+    const transferAmount = inputValueNumber('transfer-amount')
+    // console.log(cashOutAmount);
+
+    if(transferPin === '' && transferNumber === '' && !transferAmount){
+        alert('Please Form Fill Up')
+        return;
+    }
+    if(transferAmount > textInnerNumber('balance')){
+        alert('Balance Low');
+        return
+    }
+    if(transferNumber.length < 11){
+        alert('Please Must Be 11 Digit Number');
+        return;
+    }
+    if(transferPin.length < 4){
+        alert('Please Must Be 4 Digit Pin');
+        return;
+    }
+
+    // console.log(agentNumber);
+    for(let a = 0; a<agentNumberData.length; a++){
+        // console.log(a);
+        
+
+        if(transferPin == String(pinData) ){
+            // console.log('hi');
+            if(Number(balance.innerText) >= transferAmount){
+                totalWithdraw = textInnerNumber('balance') - transferAmount;
+                balanceInner(totalWithdraw)
+
+                document.getElementById('formSection2').reset()
+            }else if(textInnerNumber('balance') < 0){
+                alert('Balance Required')
+                return;
+            }
+            
+        }else if(transferPin !== String(pinData)){
+                alert('Pin Required')
+                return;
+            }
+    }
+
+})
+
+// bonus
+makeID('bonus-btn').addEventListener('click', (e)=>{
+    e.preventDefault()
+
+    let coupon = inputValue('coupon-number')
+    if(coupon == 'kamrul'){
+        let totalGift = textInnerNumber('balance') + 500;
+        balanceInner(totalGift);
+    }
+
+    makeID('formSection3').reset()
+    
+})
+
+
+
+// toggle 
+
+    const addMoney = makeID('add-money');
+    addMoney.addEventListener('click', ()=>{
+        toggleControl('add-money-form')
+        activeColor(addMoney)
+
+    });
+
+    let cashOut = makeID('cashout');
+    cashOut.addEventListener('click', ()=>{
+        toggleControl('cash-out-form');
+        activeColor(cashOut);
+    })
+
+    let transferMoney = makeID('transfer-money');
+    transferMoney.addEventListener('click', ()=>{
+        toggleControl('transfer-money-form');
+        activeColor(transferMoney);
+    })
+
+    let bonus = makeID('bonus');
+    bonus.addEventListener('click', ()=>{
+        toggleControl('bonus-form');
+        activeColor(bonus);
+    })
