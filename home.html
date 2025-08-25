@@ -32,7 +32,7 @@
         <img class="max-w-[50px]" src="./assets/Group.png" alt="" />
         <div>
           <h5 class="text-lg text-black font-bold">
-            $<span id="balance">0</span>
+            $<span id="balance">5000</span>
           </h5>
           <p class="text-sm text-[#08080880]">available balance</p>
         </div>
@@ -90,14 +90,14 @@
           <p class="text-sm text-[rgba(8,8,8,0.7)]">Get Bonse</p>
         </div>
         <!-- card 5 -->
-        <div
+        <div id="pay-bill"
           class="card py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all"
         >
           <img src="./assets/purse1.png" alt="" />
           <p class="text-sm text-[rgba(8,8,8,0.7)]">Pay Bill</p>
         </div>
         <!-- card 6 -->
-        <div
+        <div id="transaction"
           class="card py-5 px-2 rounded-lg bg-white border-[#0808081A] border-2 w-[123px] flex flex-col items-center justify-center cursor-pointer gap-2 hover:bg-[rgba(8,117,242,0.05)] hover:border-[#0874F2] hover:text-[#0874F2] transition-all"
         >
           <img src="./assets/transaction1.png" alt="" />
@@ -341,8 +341,102 @@
       </form>
     </div>
 
+    <!--  pay bill form -->
+    <div class="item my-8 hidden" id="pay-bill-form">
+      <h1 class="mx-auto max-w-[480px] text-lg font-semibold mb-4">
+        Pay Bill
+      </h1>
+      <form
+        action="" id="formSection4"
+        class="bg-white p-8 rounded-3xl space-y-4 max-w-[480px] mx-auto"
+      >
+        <div>
+          <label class="text-[1rem] text-black font-semibold" for="bill-select"
+            >Select to Pay</label
+          >
+          <br />
+          <select
+            class="mt-3 text-[1rem] py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808]"
+            name=""
+            id="bill-select"
+          >
+            <option value="Electric Bill">Electric Bill</option>
+            <option value="Water Bill">Water Bill</option>
+            <option value="Recharge Bill">Recharge Bill</option>
+          </select>
+          <!-- <input class="mt-3  text-[1rem]  py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808] " type="text" name="number" id="number" placeholder="Mobile Number" maxlength="11"> -->
+        </div>
+        <div class="">
+          <label class="text-[1rem] text-black font-semibold mb-3" for="bill-number"
+            >Bill Account Number</label
+          >
+          <br />
+          <input
+            class="mt-3 text-[1rem] py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808]"
+            type="text"
+            name="pin"
+            id="bill-number"
+            maxlength="11"
+            placeholder="Enter account number"
+          />
+        </div>
+        <div class="">
+          <label class="text-[1rem] text-black font-semibold mb-3" for="bill-amount"
+            >Amount to Pay</label
+          >
+          <br />
+          <input
+            class="mt-3 text-[1rem] py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808]"
+            type="text"
+            name="pin"
+            id="bill-amount"
+            placeholder="Add Amount to Pay"
+          />
+        </div>
+        <div class="">
+          <label class="text-[1rem] text-black font-semibold mb-3" for="bill-pin"
+            >Pin Number</label
+          >
+          <br />
+          <input
+            class="mt-3 text-[1rem] py-4 px-5 w-full bg-[#F4F5F7] rounded-3xl outline-none text-[#080808]"
+            type="text"
+            name="pin"
+            id="bill-pin"
+            maxlength="4"
+            placeholder="Enter 4 digit pin number"
+          />
+        </div>
+        <button
+          id="pay-bill-btn"
+          class="text-xl text-white bg-[#0874F2] py-4 px-5 w-full rounded-[32px] cursor-pointer"
+        >
+          Pay Now
+        </button>
+      </form>
+    </div>
+
+
+    <!--  transaction -->
+    <div class="item my-8 hidden" id="transaction-history">
+      <div class="mx-auto max-w-[480px] text-lg flex justify-between ">
+        <h1 class="font-semibold mb-4 text-lg">
+          Transactions History
+        </h1>
+
+        <p class="cursor-pointer text-[1rem] text-[rgba(8,8,8,0.5)]">View All</p>
+      </div>
+
+      <!-- transaction parent -->
+      <div id="list-parent" class="max-w-[480px] mx-auto list-none">
+
+       
+
+      </div>
+    </div>
+
 </div>
 
-    <script src="./home.js"></script>
+    <script src="./js/home.js"></script>
   </body>
 </html>
